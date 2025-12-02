@@ -67,6 +67,16 @@ Day       Time    Rank         Time    Rank
 * Time measured from the start of coding, rank not available. Due to prior commitments
 ```
 
+## Personal times 2025
+```
+This year there is no global leaderboard. Time is measured relative to the start of the problem.
+
+      ---Part 1---   ---Part 2---
+Day       Time           Time
+ 01   00:06:40       00:14:20
+ 02   00:15:29       00:30:39
+```
+
 ## Structure
 Each year is in its own subdirectory under the root and is its own crate.
 
@@ -75,7 +85,7 @@ For the file layout, library files are contained in `src` and each day and its c
 ## Compiling
 Ensure you have the Rust toolchain installed for your computer (visit [rustup.rs](https://rustup.rs) for more info).
 Each day is its own binary application, using the date number to represent each day,
-run either `cargo test --bin 13`to test day 13 for example. Or `cargo run --bin 13`
+run either `cargo test --bin 13` to test day 13 for example. Or `cargo run --bin 13`
 to run day 13.
 
 
