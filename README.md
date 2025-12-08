@@ -75,6 +75,12 @@ This year there is no global leaderboard. Time is measured relative to the start
 Day       Time           Time
  01   00:06:40       00:14:20
  02   00:15:29       00:30:39
+ 03   00:12:35       00:17:42
+ 04   00:10:13       00:12:34
+ 05   00:29:34       00:31:56
+ 06   00:06:06       00:30:24
+ 07   00:05:18       00:09:07
+ 08   00:26:07       00:28:43
 ```
 
 ## Structure

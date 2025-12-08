@@ -1,9 +1,8 @@
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash, Ord, PartialOrd)]
-pub struct Point(i64,i64);
-
+pub struct Point(i64, i64);
 
 impl Point {
-    pub fn x(&self) -> i64{
+    pub fn x(&self) -> i64 {
         self.0
     }
     pub fn y(&self) -> i64 {
@@ -104,7 +103,10 @@ pub struct CharGrid {
     pub grid: Vec<Vec<char>>,
 }
 impl CharGrid {
-    pub fn iter_range<T: Into<Point>, H: Into<Point>>(top_left: T, bottom_right: H) -> impl Iterator<Item=Point> {
+    pub fn iter_range<T: Into<Point>, H: Into<Point>>(
+        top_left: T,
+        bottom_right: H,
+    ) -> impl Iterator<Item = Point> {
         let top_left = top_left.into();
         let bottom_right = bottom_right.into();
         let mut x = top_left.0;
@@ -164,6 +166,9 @@ impl CharGrid {
         let width = self.width() as usize;
         let height = self.height() as usize;
         iter::from_fn(move || loop {
+            if y >= height {
+                return None;
+            }
             if self.grid[y][x] == ch {
                 let out = Some(Point(x as i64, y as i64));
                 x += 1;
@@ -177,9 +182,6 @@ impl CharGrid {
             if x == width {
                 x = 0;
                 y += 1;
-            }
-            if y >= height {
-                return None;
             }
         })
     }
