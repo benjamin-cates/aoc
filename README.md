@@ -69,7 +69,7 @@ Day       Time    Rank         Time    Rank
 
 ## Personal times 2025
 ```
-This year there is no global leaderboard. Time is measured relative to the start of the problem.
+This year there is no global leaderboard. Time is measured relative to the start of the problem. There were only 12 days this year.
 
       ---Part 1---   ---Part 2---
 Day       Time           Time
@@ -83,6 +83,8 @@ Day       Time           Time
  08   00:26:07       00:28:43
  09   00:03:09       03:25:04
  10   00:17:28       01:52:55
+ 11   00:31:25       00:51:22
+ 12   01:39:04       01:39:14
 ```
 
 ## Structure
