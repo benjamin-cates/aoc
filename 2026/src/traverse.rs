@@ -1,5 +1,5 @@
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash, Ord, PartialOrd)]
-pub struct Point(i64, i64);
+pub struct Point(pub i64, pub i64);
 
 impl Point {
     pub fn x(&self) -> i64 {
@@ -191,14 +191,14 @@ impl CharGrid {
         let width = self.width() as usize;
         let height = self.height() as usize;
         iter::from_fn(move || {
-            let out = Some((Point(x as i64, y as i64), self.grid[x][y]));
+            if y >= height {
+                return None;
+            }
+            let out = Some((Point(x as i64, y as i64), self.grid[y][x]));
             x += 1;
             if x == width {
                 x = 0;
                 y += 1;
-            }
-            if y >= height {
-                return None;
             }
             out
         })

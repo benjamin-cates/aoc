@@ -19,6 +19,23 @@ impl<Node: Nodeable> StaticGraph<Node> {
     pub fn get_weight(&self, a: &Node, b: &Node) -> Option<i64> {
         self.adjacency_lists.get(a)?.get(b).copied()
     }
+    pub fn remove_node(&mut self, a: &Node) {
+        let neigh = self
+            .adjacency_lists
+            .get(a)
+            .into_iter()
+            .flatten()
+            .map(|x| x.0)
+            .cloned()
+            .collect::<Vec<_>>();
+        for x in neigh {
+            if let Some(neighbors) = self.adjacency_lists.get_mut(&x) {
+                neighbors.remove(a);
+            }
+        }
+        self.adjacency_lists.remove(&a);
+        self.nodes_set.remove(a);
+    }
     /// Returns true if edge from a to b exists
     pub fn has_edge(&self, a: &Node, b: &Node) -> bool {
         self.get_weight(a, b).is_some()
