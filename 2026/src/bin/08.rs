@@ -52,7 +52,7 @@ fn get_char(seed: &str, pos: usize) -> char {
 
 fn part2(seed: &str, start: usize, length: usize) -> String {
     ((start - 1)..(start - 1 + length))
-        .map(|x| get_char(seed, x, 1))
+        .map(|x| get_char(seed, x))
         .collect::<String>()
 }
 
