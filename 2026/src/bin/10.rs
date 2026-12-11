@@ -1,4 +1,5 @@
 // Part 1: 15 mins, 20 secs
+// Part 2: Took so long idk
 use std::collections::{HashMap, HashSet};
 
 use aoc26::{CharGrid, Direction, LazyGraph, Point, StaticGraph};
@@ -53,13 +54,13 @@ fn part2(input: &str) -> usize {
     for region in input.split("\n\n") {
         let grid = CharGrid::new(region);
         let mut starts: Vec<Point> = vec![];
-        let mut ends: HashSet<Point> = HashSet::new();
+        let mut ends: Vec<Point> = Vec::new();
         for (point, char) in grid.iter_points() {
             if char == '@' {
                 starts.push(point);
             }
             if char == 'S' {
-                ends.insert(point);
+                ends.push(point);
             }
         }
         let grid2 = grid.clone();
@@ -86,19 +87,18 @@ fn part2(input: &str) -> usize {
                     .map(move |x| (x, 1))
             });
         let mut iter = starts.into_iter();
-        region_counts.push(
-            lazy_graph
-                .dijkstras_just_cost(
-                    &std::array::from_fn(|x| {
+        let mut end_iter = ends.into_iter();
+        let starts = &std::array::from_fn(|x| {
                         iter.next()
                             .map(|x| (x.0 as i8, x.1 as i8))
                             .unwrap_or_default()
-                    }),
-                    |points| {
-                        points.iter().all(|x| {
-                            grid.get((x.0 as i64, x.1 as i64)) == Some('S') || *x == (0, 0)
-                        })
-                    },
+                    });
+        let ends = &std::array::from_fn(|x| {end_iter.next().map(|x| (x.0 as i8, x.1 as i8)).unwrap_or_default()});
+        region_counts.push(
+            lazy_graph
+                .dijkstras_just_cost(
+                    starts,
+                    |points| points == *ends
                 )
                 .unwrap() as usize,
         );
