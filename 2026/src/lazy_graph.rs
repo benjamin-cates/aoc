@@ -54,12 +54,10 @@ where
     {
         let mut queue: PriorityQueue<Node, Reverse<i32>> = PriorityQueue::new();
         let mut back_list: HashMap<Node, Node> = HashMap::new();
-        let mut visited: HashSet<Node> = HashSet::new();
         queue.push(source.clone(), Reverse(0));
         while !queue.is_empty() {
             let (cur, cost) = queue.peek().unwrap();
             let (cur, cost) = (cur.clone(), cost.clone());
-            visited.insert(cur.clone());
             queue.change_priority(&cur, Reverse(i32::MAX));
             if target(cur.clone()) {
                 let mut path: Vec<Node> = vec![cur.clone()];
@@ -71,7 +69,10 @@ where
             }
             for (neighbor, dist) in (self.neighbors_func)(&cur) {
                 if let Some((_, neighbor_priority)) = queue.get(&neighbor) {
-                    if !visited.contains(&neighbor) && neighbor_priority.0 > cost.0 + dist {
+                    if neighbor_priority == &Reverse(i32::MAX) {
+                        continue;
+                    }
+                    if neighbor_priority.0 > cost.0 + dist {
                         back_list.insert(neighbor.clone(), cur.clone());
                         queue.push_decrease(neighbor, Reverse(cost.0 + dist));
                     }

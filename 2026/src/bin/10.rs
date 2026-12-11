@@ -1,7 +1,7 @@
 // Part 1: 15 mins, 20 secs
 use std::collections::{HashMap, HashSet};
 
-use aoc26::{lazy_graph, CharGrid, Direction, LazyGraph, Point, StaticGraph};
+use aoc26::{CharGrid, Direction, LazyGraph, Point, StaticGraph};
 
 fn main() {
     let input: &str = include_str!("../data/10.txt");
@@ -63,31 +63,43 @@ fn part2(input: &str) -> usize {
             }
         }
         let grid2 = grid.clone();
-        let lazy_graph: LazyGraph<Vec<Point>, _, _> =
-            LazyGraph::from_fn(move |points: &Vec<Point>| {
+        let grid_ref = &grid2;
+        let lazy_graph: LazyGraph<[(i8, i8); 12], _, _> =
+            LazyGraph::from_fn(move |points: &[(i8, i8); 12]| {
+                let p1 = *points;
+                let p2 = *points;
                 Direction::iter_all()
-                    .map(|dir| {
-                        points
-                            .iter()
-                            .map(|x| {
-                                if matches!(grid2.get(x + dir), Some('.' | '@' | 'S')) {
-                                    x + dir
-                                } else {
-                                    *x
-                                }
-                            })
-                            .collect::<Vec<Point>>()
+                    .map(move |dir| {
+                        p1.clone().map(|x| {
+                            let ahead = (x.0 + dir.step().0 as i8, x.1 + dir.step().1 as i8);
+                            if matches!(
+                                grid_ref.get((ahead.0 as i64, ahead.1 as i64)),
+                                Some('.' | '@' | 'S')
+                            ) {
+                                ahead
+                            } else {
+                                x
+                            }
+                        })
                     })
-                    .filter(|x| x != points)
-                    .map(|x| (x, 1))
-                    .collect::<Vec<_>>()
-                    .into_iter()
+                    .filter(move |x| x != &p2)
+                    .map(move |x| (x, 1))
             });
+        let mut iter = starts.into_iter();
         region_counts.push(
             lazy_graph
-                .dijkstras(&starts, |points| {
-                    points.iter().all(|x| grid.get(x) == Some('S'))
-                })
+                .dijkstras(
+                    &std::array::from_fn(|x| {
+                        iter.next()
+                            .map(|x| (x.0 as i8, x.1 as i8))
+                            .unwrap_or_default()
+                    }),
+                    |points| {
+                        points.iter().all(|x| {
+                            grid.get((x.0 as i64, x.1 as i64)) == Some('S') || *x == (0, 0)
+                        })
+                    },
+                )
                 .unwrap()
                 .len()
                 - 1,

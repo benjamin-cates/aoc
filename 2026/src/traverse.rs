@@ -9,6 +9,11 @@ impl Point {
         self.1
     }
 }
+impl Default for Point {
+    fn default() -> Self {
+        Point(0, 0)
+    }
+}
 impl Display for Point {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
         f.write_fmt(format_args!("({}, {})", self.0, self.1))
