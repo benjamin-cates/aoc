@@ -88,7 +88,7 @@ fn part2(input: &str) -> usize {
         let mut iter = starts.into_iter();
         region_counts.push(
             lazy_graph
-                .dijkstras(
+                .dijkstras_just_cost(
                     &std::array::from_fn(|x| {
                         iter.next()
                             .map(|x| (x.0 as i8, x.1 as i8))
@@ -100,9 +100,7 @@ fn part2(input: &str) -> usize {
                         })
                     },
                 )
-                .unwrap()
-                .len()
-                - 1,
+                .unwrap() as usize,
         );
         println!("{region_counts:?}");
     }

@@ -86,6 +86,38 @@ where
         }
         return None;
     }
+    pub fn dijkstras_just_cost<'a, 'b>(
+        &'a self,
+        source: &'a Node,
+        target: impl Fn(Node) -> bool,
+    ) -> Option<i32>
+    where
+        Node: 'b,
+    {
+        let mut queue: PriorityQueue<Node, Reverse<i32>> = PriorityQueue::new();
+        queue.push(source.clone(), Reverse(0));
+        while !queue.is_empty() {
+            let (cur, cost) = queue.peek().unwrap();
+            let (cur, cost) = (cur.clone(), cost.clone());
+            queue.change_priority(&cur, Reverse(i32::MAX));
+            if target(cur.clone()) {
+                return Some(cost.0);
+            }
+            for (neighbor, dist) in (self.neighbors_func)(&cur) {
+                if let Some((_, neighbor_priority)) = queue.get(&neighbor) {
+                    if neighbor_priority == &Reverse(i32::MAX) {
+                        continue;
+                    }
+                    if neighbor_priority.0 > cost.0 + dist {
+                        queue.push_decrease(neighbor, Reverse(cost.0 + dist));
+                    }
+                } else {
+                    queue.push_decrease(neighbor, Reverse(cost.0 + dist));
+                }
+            }
+        }
+        return None;
+    }
     pub fn into_dfs_iter<'a>(&'a self, source: Node) -> DfsIter<'a, Node, Func, Iter> {
         DfsIter::<Node, Func, Iter> {
             graph: self,
